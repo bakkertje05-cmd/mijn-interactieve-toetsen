@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toets Maatschappijleer – Hoofdstuk 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --oranje: #E8521A;
+    --donker: #1A1A2E;
+    --licht: #FAFAF7;
+    --grijs: #F0EFEA;
+    --tekst: #2C2C3E;
+    --groen: #2D7D52;
+    --rood: #C0392B;
+    --gold: #D4A843;
+    --border: #D9D5CC;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--licht);
+    color: var(--tekst);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--donker);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .header-title span {
+    color: var(--oranje);
+  }
+
+  .progress-wrap {
+    flex: 1;
+    max-width: 280px;
+  }
+
+  .progress-label {
+    font-size: 0.78rem;
+    color: #aaa;
+    margin-bottom: 5px;
+    text-align: right;
+  }
+
+  .progress-bar-bg {
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    height: 8px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    background: linear-gradient(90deg, var(--oranje), var(--gold));
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Intro card */
+  .intro-card {
+    background: var(--donker);
+    color: white;
+    border-radius: 16px;
+    padding: 48px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-card::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: var(--oranje);
+    opacity: 0.12;
+  }
+
+  .intro-card::after {
+    content: '';
+    position: absolute;
+    left: -40px; bottom: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.08;
+  }
+
+  .intro-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .intro-card h1 em {
+    color: var(--oranje);
+    font-style: normal;
+  }
+
+  .intro-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .meta-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 40px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  /* Section labels */
+  .section-label {
+    display: inline-block;
+    background: var(--oranje);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    margin-top: 48px;
+  }
+
+  /* Question card */
+  .question-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .question-card:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  }
+
+  .question-card.answered {
+    border-color: #ccc;
+  }
+
+  .question-card.correct { border-left: 5px solid var(--groen); }
+  .question-card.wrong   { border-left: 5px solid var(--rood); }
+
+  .question-img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    display: block;
+    background: var(--grijs);
+  }
+
+  .question-body {
+    padding: 28px 28px 8px;
+  }
+
+  .question-number {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--oranje);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .question-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .options {
+    list-style: none;
+    padding: 0 28px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--grijs);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.96rem;
+    color: var(--tekst);
+    transition: all 0.15s;
+    line-height: 1.45;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--oranje);
+    background: #FFF4EF;
+  }
+
+  .option-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    border-radius: 50%;
+    background: white;
+    border: 1.5px solid var(--border);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #888;
+    transition: all 0.15s;
+  }
+
+  .option-btn.selected .option-letter {
+    background: var(--oranje);
+    border-color: var(--oranje);
+    color: white;
+  }
+
+  .option-btn.correct-answer {
+    background: #EBF7F1;
+    border-color: var(--groen);
+  }
+
+  .option-btn.correct-answer .option-letter {
+    background: var(--groen);
+    border-color: var(--groen);
+    color: white;
+  }
+
+  .option-btn.wrong-answer {
+    background: #FDECEA;
+    border-color: var(--rood);
+  }
+
+  .option-btn.wrong-answer .option-letter {
+    background: var(--rood);
+    border-color: var(--rood);
+    color: white;
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .feedback {
+    padding: 10px 28px 20px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    display: none;
+  }
+
+  .feedback.show { display: block; }
+  .feedback.fb-correct { color: var(--groen); font-weight: 600; }
+  .feedback.fb-wrong   { color: var(--rood); font-weight: 500; }
+
+  /* Score section */
+  .score-section {
+    display: none;
+    background: var(--donker);
+    color: white;
+    border-radius: 16px;
+    padding: 48px;
+    text-align: center;
+    margin-top: 48px;
+  }
+
+  .score-section.show { display: block; }
+
+  .score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--oranje);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+  }
+
+  .score-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+  }
+
+  .score-section p {
+    color: #aaa;
+    font-size: 1rem;
+    margin-bottom: 32px;
+  }
+
+  .score-bars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .score-bar-item {
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: left;
+  }
+
+  .score-bar-item .sbi-label {
+    font-size: 0.75rem;
+    color: #aaa;
+    margin-bottom: 6px;
+  }
+
+  .score-bar-item .sbi-val {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .btn-retry {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 14px 36px;
+    background: var(--oranje);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-retry:hover { background: #c94415; }
+
+  .submit-wrap {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .btn-submit {
+    display: inline-block;
+    padding: 16px 48px;
+    background: var(--donker);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-submit:hover { background: #2c2c4a; transform: translateY(-1px); }
+  .btn-submit:disabled { background: #999; cursor: default; transform: none; }
+
+  @media (max-width: 600px) {
+    .intro-card { padding: 28px 22px; }
+    .intro-card h1 { font-size: 1.5rem; }
+    .question-body, .options, .feedback { padding-left: 18px; padding-right: 18px; }
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .progress-wrap { max-width: 100%; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">Maatschappijleer &nbsp;<span>Hoofdstuk 4</span></div>
+    <div class="progress-wrap">
+      <div class="progress-label" id="prog-label">0 / 32 beantwoord</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-bar"></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- Intro -->
+  <div class="intro-card">
+    <h1>Toets <em>Identiteit & Pluriformiteit</em></h1>
+    <p style="color:#ccc; margin-top:8px; font-size:1rem; line-height:1.6;">
+      Beantwoord alle 32 meerkeuzevragen over paragrafen 4.1 t/m 4.7. Klik op een antwoord om het direct te controleren. Je eindscore zie je onderaan de pagina.
+    </p>
+    <div class="intro-meta">
+      <span class="meta-pill">📚 32 vragen</span>
+      <span class="meta-pill">📖 Par. 4.1 – 4.7</span>
+      <span class="meta-pill">🎯 Meerkeuze</span>
+      <span class="meta-pill">✅ Direct feedback</span>
+    </div>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <div class="submit-wrap">
+    <button class="btn-submit" id="btn-submit" onclick="showScore()">📊 Bekijk mijn eindscore</button>
+  </div>
+
+  <div class="score-section" id="score-section">
+    <div class="score-circle" id="score-pct">–</div>
+    <h2 id="score-title">Resultaat</h2>
+    <p id="score-desc"></p>
+    <div class="score-bars" id="score-bars"></div>
+    <button class="btn-retry" onclick="resetQuiz()">🔄 Opnieuw proberen</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+
+  /* ── 4.1 Pluriformiteit in Nederland ─────────────────────────────── */
+  {
+    section: "4.1 Pluriformiteit in Nederland",
+    question: "Wat is een pluriforme samenleving?",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/People_of_many_lands.jpg/800px-People_of_many_lands.jpg",
+    options: [
+      "Een samenleving waarbij iedereen dezelfde normen en waarden heeft",
+      "Een samenleving waarin verschillen bestaan in levensstijl, godsdienst en andere cultuurkenmerken",
+      "Een samenleving met slechts één officiële taal",
+      "Een samenleving die volledig wordt geleid door de overheid"
+    ],
+    correct: 1,
+    feedback: "Een pluriforme samenleving kenmerkt zich door diversiteit in levensstijl, godsdienst en cultuurkenmerken."
+  },
+  {
+    section: "4.1 Pluriformiteit in Nederland",
+    question: "Wat verstaan we onder 'cultuur' in de brede zin van het woord?",
+    options: [
+      "Alleen kunst, muziek en theater",
+      "Alle waarden, normen, gewoonten en andere cultuurkenmerken die mensen binnen een groep met elkaar delen",
+      "De officiële regels van een land",
+      "Het totaal aan wetgeving in een samenleving"
+    ],
+    correct: 1,
+    feedback: "Cultuur heeft een veel bredere betekenis dan alleen kunst: het omvat alle gedeelde waarden, normen en gewoonten."
+  },
+  {
+    section: "4.1 Pluriformiteit in Nederland",
+    question: "Wat is de dominante cultuur?",
+    options: [
+      "De cultuur van etnische minderheden",
+      "De cultuur van de rijkste inwoners",
+      "Alle waarden, normen en gewoonten die de meerderheid van de bevolking met elkaar deelt",
+      "De cultuur die door de overheid is vastgelegd in de wet"
+    ],
+    correct: 2,
+    feedback: "De dominante cultuur is de cultuur die de meerderheid van de bevolking met elkaar deelt."
+  },
+  {
+    section: "4.1 Pluriformiteit in Nederland",
+    question: "Wat is een subcultuur?",
+    options: [
+      "Een cultuur die alleen online bestaat",
+      "Een groep waarbij waarden en normen afwijken van de dominante cultuur",
+      "Een cultuur die alleen in steden voorkomt",
+      "De cultuur van mensen die buiten Nederland zijn geboren"
+    ],
+    correct: 1,
+    feedback: "Bij een subcultuur wijken bepaalde waarden, normen en cultuurkenmerken af van de dominante cultuur."
+  },
+  {
+    section: "4.1 Pluriformiteit in Nederland",
+    question: "Welk van de volgende factoren wordt NIET genoemd als oorzaak van culturele diversiteit in Nederland?",
+    options: [
+      "Woonomgeving (stad of platteland)",
+      "Generatie (leeftijdsverschillen)",
+      "Inkomensniveau",
+      "Geboortedatum (dag van de maand)"
+    ],
+    correct: 3,
+    feedback: "De dia noemt: woonomgeving, generatie, maatschappelijke positie, gender, migratieachtergrond en godsdienst — niet de specifieke geboortedatum."
+  },
+  {
+    section: "4.1 Pluriformiteit in Nederland",
+    question: "Wat kenmerkt een stadscultuur vergeleken met een dorpscultuur?",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Amsterdam_-_Prinsengracht.jpg/800px-Amsterdam_-_Prinsengracht.jpg",
+    options: [
+      "Meer sociale cohesie en minder anonimiteit",
+      "Minder sociale cohesie en meer anonimiteit",
+      "Meer onderlinge betrokkenheid en sterke familiebanden",
+      "Vaste rolpatronen voor mannen en vrouwen"
+    ],
+    correct: 1,
+    feedback: "Een stadscultuur wordt gekenmerkt door minder sociale cohesie en meer anonimiteit; een dorpscultuur juist door meer onderlinge betrokkenheid."
+  },
+
+  /* ── 4.2 Worden wie je bent ───────────────────────────────────────── */
+  {
+    section: "4.2 Worden wie je bent",
+    question: "Wat is socialisatie?",
+    options: [
+      "Het proces waarbij iemand de waarden, normen en cultuurkenmerken van zijn samenleving aanleert",
+      "Het aangeboren deel van iemands persoonlijkheid",
+      "Het naleven van de wetten van een land",
+      "Het sociale leven op sociale media"
+    ],
+    correct: 0,
+    feedback: "Socialisatie (ook wel cultuuroverdracht) is het proces waarbij iemand de waarden, normen en cultuurkenmerken van zijn samenleving of groep aanleert."
+  },
+  {
+    section: "4.2 Worden wie je bent",
+    question: "Welke uitspraak hoort bij 'nature-aanhangers' in het nature-nurture-debat?",
+    options: [
+      "Gedrag wordt vooral aangeleerd via opvoeding en onderwijs",
+      "Muziekvoorkeur is aangeboren",
+      "Ritmegevoel is aangeboren",
+      "De talen die je spreekt zijn aangeboren"
+    ],
+    correct: 2,
+    feedback: "Nature-aanhangers benadrukken aangeboren kenmerken, zoals ritmegevoel en seksuele voorkeur."
+  },
+  {
+    section: "4.2 Worden wie je bent",
+    question: "Wat is internalisatie?",
+    options: [
+      "Het afleren van normen uit een andere cultuur",
+      "Het proces waarbij mensen zich automatisch gaan gedragen zoals de groep dat van hen verwacht",
+      "Het aanvragen van een verblijfsvergunning",
+      "Het overnemen van normen via sociale media"
+    ],
+    correct: 1,
+    feedback: "Internalisatie is het eindresultaat van socialisatie: mensen gedragen zich automatisch zoals de groep dat verwacht."
+  },
+  {
+    section: "4.2 Worden wie je bent",
+    question: "Welk voorbeeld is een POSITIEVE sanctie?",
+    options: [
+      "Huisarrest omdat je stiekem alcohol hebt gedronken",
+      "Een boete omdat je zonder licht fietst",
+      "Een compliment of een diploma",
+      "Een schorsing van school"
+    ],
+    correct: 2,
+    feedback: "Een positieve sanctie beloont gewenst gedrag, bijvoorbeeld een compliment of een diploma."
+  },
+  {
+    section: "4.2 Worden wie je bent",
+    question: "Wat is het verschil tussen persoonlijke identiteit en sociale identiteit?",
+    options: [
+      "Persoonlijke identiteit gaat over je baan; sociale identiteit gaat over je hobby's",
+      "Persoonlijke identiteit is de combinatie van aangeboren én aangeleerde eigenschappen; sociale identiteit is afgeleid van de groepen waarmee je je verbonden voelt",
+      "Er is geen verschil: beide begrippen zijn hetzelfde",
+      "Persoonlijke identiteit is sociaal bepaald; sociale identiteit is aangeboren"
+    ],
+    correct: 1,
+    feedback: "Persoonlijke identiteit = jouw unieke combinatie van eigenschappen; sociale identiteit = het deel van je zelfbeeld dat voortkomt uit groepen en culturen."
+  },
+  {
+    section: "4.2 Worden wie je bent",
+    question: "Welk land wordt in de les gerekend tot een collectivistische cultuur?",
+    options: [
+      "Nederland",
+      "De Verenigde Staten",
+      "Marokko",
+      "Noorwegen"
+    ],
+    correct: 2,
+    feedback: "Arabische, Afrikaanse en Aziatische culturen (zoals Marokko) worden als collectivistisch beschouwd; Nederland en de VS als individualistisch."
+  },
+
+  /* ── 4.3 Hokjesdenken ─────────────────────────────────────────────── */
+  {
+    section: "4.3 Hokjesdenken",
+    question: "Wat is een stereotype?",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Racial_Profiling.jpg/640px-Racial_Profiling.jpg",
+    options: [
+      "Een oordeel over iemand zonder diegene te kennen",
+      "Een overdreven, vaststaand beeld van een groep mensen",
+      "Ongelijk behandelen van mensen op basis van een kenmerk",
+      "Het indelen van de wereld in categorieën"
+    ],
+    correct: 1,
+    feedback: "Een stereotype is een overdreven, vaststaand beeld van een groep — bijv. 'domme blondjes'."
+  },
+  {
+    section: "4.3 Hokjesdenken",
+    question: "Wat is discriminatie?",
+    options: [
+      "Kwetsende uitspraken op basis van afkomst",
+      "Een overdreven beeld van een groep",
+      "Ongelijk behandelen van mensen op basis van een kenmerk dat er voor die situatie niet toe doet",
+      "Categoriseren van mensen in hokjes"
+    ],
+    correct: 2,
+    feedback: "Discriminatie = ongelijke behandeling op basis van bijv. geslacht, leeftijd, huidskleur, geloof of seksuele geaardheid."
+  },
+  {
+    section: "4.3 Hokjesdenken",
+    question: "Wat is racisme?",
+    options: [
+      "Discriminatie op basis van leeftijd",
+      "Kwetsende of vernederende uitspraken over of discriminatie van mensen op grond van huidskleur of afkomst",
+      "Uitsluiting van mensen op basis van godsdienst",
+      "Het afzetten van de eigen groep tegen andere groepen"
+    ],
+    correct: 1,
+    feedback: "Racisme is specifiek gericht op huidskleur of afkomst."
+  },
+  {
+    section: "4.3 Hokjesdenken",
+    question: "Waar kun je een discriminatieklacht indienen? (Meerdere opties zijn mogelijk – kies de MEEST officiële instantie)",
+    options: [
+      "Bij een buurtvereniging",
+      "Bij het College voor de Rechten van de Mens",
+      "Bij een willekeurige rechter",
+      "Bij een gemeente-ambtenaar"
+    ],
+    correct: 1,
+    feedback: "Naast aangifte bij de politie kun je een verzoek indienen bij het College voor de Rechten van de Mens."
+  },
+  {
+    section: "4.3 Hokjesdenken",
+    question: "Wat is polarisatie?",
+    options: [
+      "Een wetenschappelijke term voor hokjesdenken",
+      "Het proces waarbij tegenstellingen worden benadrukt en groepen steeds sterker tegenover elkaar komen te staan",
+      "Het samenvoegen van verschillende cultuurgroepen",
+      "Het indelen van de maatschappij in klassen"
+    ],
+    correct: 1,
+    feedback: "Polarisatie is wij-zij-denken in extremere vorm: groepen staan steeds harder tegenover elkaar."
+  },
+
+  /* ── 4.4 Migratie naar Nederland ─────────────────────────────────── */
+  {
+    section: "4.4 Migratie naar Nederland",
+    question: "Welke groep migranten wordt aangeduid als 'gastarbeiders'?",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Gastarbeiter_Moschee_Duisburg_1980.jpg/640px-Gastarbeiter_Moschee_Duisburg_1980.jpg",
+    options: [
+      "Vluchtelingen uit oorlogsgebieden",
+      "Hoogopgeleide migranten met specialistische kennis",
+      "Arbeidsmigranten die in de jaren zestig o.a. uit Turkije en Marokko kwamen",
+      "Mensen die via gezinshereniging naar Nederland kwamen"
+    ],
+    correct: 2,
+    feedback: "In de jaren zestig kwamen gastarbeiders uit Spanje, Italië, Griekenland, Turkije en Marokko."
+  },
+  {
+    section: "4.4 Migratie naar Nederland",
+    question: "Wat is een kennismigrant?",
+    options: [
+      "Een migrant die in Nederland een studie volgt",
+      "Een hoogopgeleide migrant met specialistische kennis waar grote vraag naar is",
+      "Een migrant die zijn gezin naar Nederland laat overkomen",
+      "Een migrant uit een EU-land"
+    ],
+    correct: 1,
+    feedback: "Een kennismigrant is een hoogopgeleide buitenlandse werknemer met specialistische kennis waarnaar behoefte is."
+  },
+  {
+    section: "4.4 Migratie naar Nederland",
+    question: "Wat is het verschil tussen gezinshereniging en gezinsvorming?",
+    options: [
+      "Er is geen verschil",
+      "Gezinshereniging = je laat je al bestaande gezin overkomen; gezinsvorming = je trouwt met een buitenlander en sticht hier een gezin",
+      "Gezinsvorming = je laat je al bestaande gezin overkomen; gezinshereniging = je trouwt met een buitenlander",
+      "Beide begrippen gaan alleen over vluchtelingen"
+    ],
+    correct: 1,
+    feedback: "Gezinshereniging: bestaand gezin laten overkomen. Gezinsvorming: in Nederland trouwen met een buitenlander en hier een gezin stichten."
+  },
+  {
+    section: "4.4 Migratie naar Nederland",
+    question: "Welke bewering over illegalen in Nederland is JUIST?",
+    options: [
+      "Illegaal verblijf is een strafbaar feit waarvoor je gevangenisstraf kunt krijgen",
+      "Illegalen hebben geen enkele rechten in Nederland",
+      "Illegaal verblijf is niet strafbaar, maar iemand kan wel worden uitgezet",
+      "Er zijn in Nederland geen illegalen"
+    ],
+    correct: 2,
+    feedback: "Illegaal verblijf zelf is niet strafbaar, maar iemand kan worden uitgezet en een inreisverbod krijgen."
+  },
+  {
+    section: "4.4 Migratie naar Nederland",
+    question: "Uit welke vroegere Nederlandse kolonie kwamen de Molukkers?",
+    options: [
+      "Suriname",
+      "Indonesië",
+      "De Nederlandse Antillen",
+      "Zuid-Afrika"
+    ],
+    correct: 1,
+    feedback: "Molukkers en Indische Nederlanders komen uit Indonesië, dat in 1949 onafhankelijk werd."
+  },
+  {
+    section: "4.4 Migratie naar Nederland",
+    question: "Welk van de volgende is een POLITIEK motief voor migratie?",
+    options: [
+      "Armoede en gebrek aan werk in eigen land",
+      "Hereniging met familie",
+      "Vervolging vanwege geloof of politieke opvattingen",
+      "Een tekort aan specialistische kennis in een ander land"
+    ],
+    correct: 2,
+    feedback: "Vervolging vanwege geloof, politieke opvattingen of seksuele geaardheid zijn politieke motieven. Armoede is economisch; gezinshereniging is sociaal."
+  },
+
+  /* ── 4.5 Integratie gaat niet vanzelf ────────────────────────────── */
+  {
+    section: "4.5 Integratie gaat niet vanzelf",
+    question: "Wat is assimilatie?",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Melting_Pot_World.jpg/640px-Melting_Pot_World.jpg",
+    options: [
+      "Het samenvoegen van cultuurgroepen door wederzijdse aanpassing",
+      "Het gescheiden leven van verschillende cultuurgroepen",
+      "Mensen geven hun culturele identiteit op en passen zich volledig aan de dominante cultuur aan",
+      "Het actief bestrijden van discriminatie door de overheid"
+    ],
+    correct: 2,
+    feedback: "Bij assimilatie geeft iemand zijn eigen culturele identiteit op en past zich volledig aan de dominante cultuur aan."
+  },
+  {
+    section: "4.5 Integratie gaat niet vanzelf",
+    question: "Welk voorbeeld illustreert segregatie?",
+    options: [
+      "Nieuwkomers leren Nederlands en doen mee aan de samenleving",
+      "Mensen geven hun eigen cultuur op om op te gaan in de meerderheid",
+      "'Witte' en 'zwarte' scholen en wijken, en het apartheidsregime in Zuid-Afrika",
+      "De overheid organiseert integratieprogramma's voor nieuwkomers"
+    ],
+    correct: 2,
+    feedback: "Segregatie = gescheiden leven van groepen. Voorbeelden: zwarte/witte scholen en wijken, apartheid in Zuid-Afrika, Amish people in de VS."
+  },
+  {
+    section: "4.5 Integratie gaat niet vanzelf",
+    question: "Wat houdt integratie in?",
+    options: [
+      "Nieuwkomers moeten volledig hun eigen cultuur opgeven",
+      "Het samenvoegen van cultuurgroepen door wederzijdse aanpassing, terwijl ruimte blijft voor eigen tradities",
+      "Groepen leven volledig gescheiden van elkaar",
+      "De overheid verbiedt culturele uitingen van minderheden"
+    ],
+    correct: 1,
+    feedback: "Integratie = wederzijdse aanpassing én ruimte voor ieders eigen tradities, gewoonten en denkbeelden."
+  },
+  {
+    section: "4.5 Integratie gaat niet vanzelf",
+    question: "Welk artikel in de Grondwet verbiedt ongelijke behandeling?",
+    options: [
+      "Artikel 6",
+      "Artikel 7",
+      "Artikel 1",
+      "Artikel 23"
+    ],
+    correct: 2,
+    feedback: "Artikel 1 van de Grondwet verbiedt ongelijke behandeling; artikel 6 gaat over godsdienstvrijheid, artikel 7 over vrijheid van meningsuiting."
+  },
+  {
+    section: "4.5 Integratie gaat niet vanzelf",
+    question: "Wat is radicalisering?",
+    options: [
+      "Het proces waarbij iemand een andere nationaliteit aanvraagt",
+      "Gedachten en/of gedrag worden steeds extremer en gaan in tegen de waarden van de democratische rechtsstaat",
+      "Het actief deelnemen aan de samenleving door nieuwkomers",
+      "Het overnemen van extreme modetrends door jongeren"
+    ],
+    correct: 1,
+    feedback: "Radicalisering = toenemend extremisme dat indruist tegen de waarden van de democratische rechtsstaat. Komt voor bij bijv. jihadisten en extreemrechts."
+  },
+
+  /* ── 4.6 Nederland verandert ─────────────────────────────────────── */
+  {
+    section: "4.6 Nederland verandert",
+    question: "Hoe heette de situatie in Nederland waarbij maatschappij sterk was opgedeeld in groepen (katholieken, protestanten, socialisten) met eigen instellingen?",
+    options: [
+      "Individualisering",
+      "Verzuiling",
+      "Globalisering",
+      "Segregatie"
+    ],
+    correct: 1,
+    feedback: "Nederland was voor de jaren '60 sterk verzuild: elke 'zuil' had eigen scholen, kranten, vakbonden en omroepen."
+  },
+  {
+    section: "4.6 Nederland verandert",
+    question: "Wat zijn gevolgen van individualisering? Kies het meest volledige antwoord.",
+    options: [
+      "Meer keuzevrijheid, nieuwe waarden zoals zelfontplooiing, maar ook keuzestress en mogelijk eenzaamheid",
+      "Meer saamhorigheid en sterkere gemeenschapszin",
+      "Minder individuele vrijheid en meer collectieve verantwoordelijkheid",
+      "Sterke toename van religieuze binding"
+    ],
+    correct: 0,
+    feedback: "Individualisering brengt meer vrijheid, maar ook keerzijden: keuzestress, prestatiestress en eenzaamheid."
+  },
+  {
+    section: "4.6 Nederland verandert",
+    question: "Wat is globalisering?",
+    options: [
+      "De ontwikkeling waarbij mensen wereldwijd steeds meer met elkaar verbonden raken",
+      "Het proces waarbij mensen zich minder met de wereld bemoeien",
+      "De groei van de Nederlandse export",
+      "Het afnemen van culturele verschillen tussen landen"
+    ],
+    correct: 0,
+    feedback: "Globalisering = mensen wereldwijd meer verbonden door betere transport- en communicatiemiddelen."
+  },
+  {
+    section: "4.6 Nederland verandert",
+    question: "Wanneer werd het homohuwelijk in Nederland wettelijk geregeld?",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Gay_Pride_flag.svg/640px-Gay_Pride_flag.svg.png",
+    options: [
+      "1982",
+      "1995",
+      "2001",
+      "2010"
+    ],
+    correct: 2,
+    feedback: "Het homohuwelijk werd in Nederland in 2001 bij wet geregeld — als eerste land ter wereld."
+  },
+  {
+    section: "4.6 Nederland verandert",
+    question: "Welke bewering over de positie van de getrouwde vrouw in Nederland VOOR 1956 is juist?",
+    options: [
+      "Getrouwde vrouwen waren handelingsonbekwaam",
+      "Getrouwde vrouwen hadden al volledig gelijke rechten",
+      "Getrouwde vrouwen mochten niet stemmen",
+      "Getrouwde vrouwen waren verplicht te werken"
+    ],
+    correct: 0,
+    feedback: "Tot 1956 waren getrouwde vrouwen in Nederland handelingsonbekwaam: zij konden o.a. geen contracten sluiten zonder toestemming van hun man."
+  },
+
+  /* ── 4.7 Allemaal burgers ────────────────────────────────────────── */
+  {
+    section: "4.7 Allemaal burgers",
+    question: "Wat is juridisch burgerschap?",
+    options: [
+      "De verantwoordelijkheden die een burger heeft bij deelname aan de democratische samenleving",
+      "Wettelijke rechten en plichten die bij het hebben van de nationaliteit van een land horen",
+      "Het recht om te stemmen bij gemeenteraadsverkiezingen",
+      "De verplichting om de Nederlandse taal te leren"
+    ],
+    correct: 1,
+    feedback: "Juridisch burgerschap = de formele rechten en plichten die horen bij het bezit van de nationaliteit."
+  },
+  {
+    section: "4.7 Allemaal burgers",
+    question: "Welke DRIE kernwaarden van de dominante cultuur worden in par. 4.7 expliciet genoemd?",
+    options: [
+      "Vrijheid, gelijkwaardigheid en solidariteit",
+      "Prestatie, eigenbelang en nationaal gevoel",
+      "Veiligheid, welvaart en orde",
+      "Tolerantie, eenheid en trots"
+    ],
+    correct: 0,
+    feedback: "De drie kernwaarden zijn: vrijheid, gelijkwaardigheid en solidariteit."
+  },
+  {
+    section: "4.7 Allemaal burgers",
+    question: "Welke minimale voorwaarden worden in par. 4.7 genoemd om met elkaar samen te leven?",
+    options: [
+      "Dezelfde godsdienst, taal en cultuur",
+      "Kennis van de maatschappij, basisafspraken respecteren, participeren en beheersing Nederlandse taal",
+      "Betalen van belasting, stemmen bij verkiezingen en een baan hebben",
+      "Inschrijving bij de gemeente, kennis van de wet en werken"
+    ],
+    correct: 1,
+    feedback: "De vier minimale voorwaarden zijn: kennis van de maatschappij, basisafspraken respecteren, participeren en beheersing van de Nederlandse taal."
+  },
+  {
+    section: "4.7 Allemaal burgers",
+    question: "Wat is tolerantie in de context van burgerschap?",
+    options: [
+      "Instemmen met alles wat anderen doen",
+      "Acceptatie dat mensen soms anders zijn, denken of doen dan jij",
+      "Het verbieden van uitingen die je aanstoten",
+      "Het verbod op het uiten van je eigen mening"
+    ],
+    correct: 1,
+    feedback: "Tolerantie = accepteren dat mensen anders zijn of anders denken, ook als jij het er niet mee eens bent."
+  }
+];
+
+// ────────────────── State ──────────────────
+let answered = 0;
+let correct   = 0;
+let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+// ────────────────── Render ─────────────────
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+
+  let lastSection = '';
+  QUESTIONS.forEach((q, qi) => {
+    if (q.section !== lastSection) {
+      lastSection = q.section;
+      const lbl = document.createElement('div');
+      lbl.className = 'section-label';
+      lbl.textContent = q.section;
+      container.appendChild(lbl);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'card-' + qi;
+
+    let imgHtml = '';
+    if (q.image) {
+      imgHtml = `<img class="question-img" src="${q.image}" alt="Afbeelding bij vraag ${qi+1}" loading="lazy" onerror="this.style.display='none'">`;
+    }
+
+    const letters = ['A','B','C','D'];
+    const optHtml = q.options.map((o, oi) => `
+      <li>
+        <button class="option-btn" id="opt-${qi}-${oi}" onclick="selectAnswer(${qi}, ${oi})" aria-label="Optie ${letters[oi]}">
+          <span class="option-letter">${letters[oi]}</span>
+          <span>${o}</span>
+        </button>
+      </li>`).join('');
+
+    card.innerHTML = `
+      ${imgHtml}
+      <div class="question-body">
+        <div class="question-number">Vraag ${qi + 1}</div>
+        <div class="question-text">${q.question}</div>
+      </div>
+      <ul class="options">${optHtml}</ul>
+      <div class="feedback" id="fb-${qi}"></div>
+    `;
+
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function selectAnswer(qi, chosen) {
+  if (userAnswers[qi] !== null) return; // already answered
+
+  userAnswers[qi] = chosen;
+  answered++;
+
+  const q = QUESTIONS[qi];
+  const isCorrect = chosen === q.correct;
+  if (isCorrect) correct++;
+
+  // Style buttons
+  for (let oi = 0; oi < q.options.length; oi++) {
+    const btn = document.getElementById(`opt-${qi}-${oi}`);
+    btn.disabled = true;
+    if (oi === chosen && isCorrect)     btn.classList.add('correct-answer');
+    else if (oi === chosen && !isCorrect) btn.classList.add('wrong-answer');
+    else if (oi === q.correct)          btn.classList.add('correct-answer');
+  }
+
+  // Card border
+  const card = document.getElementById('card-' + qi);
+  card.classList.add('answered', isCorrect ? 'correct' : 'wrong');
+
+  // Feedback
+  const fb = document.getElementById('fb-' + qi);
+  fb.className = 'feedback show ' + (isCorrect ? 'fb-correct' : 'fb-wrong');
+  fb.textContent = (isCorrect ? '✓ Goed! ' : '✗ Helaas. ') + q.feedback;
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = Math.round((answered / QUESTIONS.length) * 100);
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = `${answered} / ${QUESTIONS.length} beantwoord`;
+}
+
+function showScore() {
+  const pct = Math.round((correct / QUESTIONS.length) * 100);
+  const section = document.getElementById('score-section');
+  section.classList.add('show');
+
+  document.getElementById('score-pct').textContent = pct + '%';
+
+  let title, desc;
+  if (pct >= 85) { title = '🌟 Uitstekend!'; desc = `Je haalde ${correct} van de ${QUESTIONS.length} vragen goed. Geweldig werk!`; }
+  else if (pct >= 70) { title = '👍 Goed gedaan!'; desc = `${correct} van de ${QUESTIONS.length} goed. Nog een beetje oefenen en je zit op topniveau.`; }
+  else if (pct >= 55) { title = '📚 Voldoende'; desc = `${correct} van de ${QUESTIONS.length} goed. Herhaal de stof en probeer het opnieuw.`; }
+  else { title = '💪 Niet geslaagd'; desc = `${correct} van de ${QUESTIONS.length} goed. Bestudeer de stof nog eens goed.`; }
+
+  document.getElementById('score-title').textContent = title;
+  document.getElementById('score-desc').textContent = desc;
+
+  // Per section scores
+  const secScores = {};
+  QUESTIONS.forEach((q, qi) => {
+    if (!secScores[q.section]) secScores[q.section] = { total: 0, correct: 0 };
+    secScores[q.section].total++;
+    if (userAnswers[qi] === q.correct) secScores[q.section].correct++;
+  });
+
+  const barsDiv = document.getElementById('score-bars');
+  barsDiv.innerHTML = Object.entries(secScores).map(([sec, sc]) => {
+    const p = Math.round((sc.correct / sc.total) * 100);
+    return `<div class="score-bar-item">
+      <div class="sbi-label">${sec}</div>
+      <div class="sbi-val">${sc.correct}/${sc.total} &nbsp;·&nbsp; ${p}%</div>
+    </div>`;
+  }).join('');
+
+  section.scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('btn-submit').disabled = true;
+}
+
+function resetQuiz() {
+  answered = 0;
+  correct = 0;
+  userAnswers = new Array(QUESTIONS.length).fill(null);
+  document.getElementById('score-section').classList.remove('show');
+  document.getElementById('btn-submit').disabled = false;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ────────────────── Init ──────────────────
+renderQuiz();
+</script>
+</body>
+</html>
